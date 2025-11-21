@@ -12,6 +12,12 @@
         .hero-gradient { background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%); }
         .card-hover { transition: all 0.3s ease; }
         .card-hover:hover { transform: translateY(-10px); box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04); }
+        
+        /* Custom Scrollbar for Modal */
+        .modal-scroll::-webkit-scrollbar { width: 8px; }
+        .modal-scroll::-webkit-scrollbar-track { background: #f1f1f1; }
+        .modal-scroll::-webkit-scrollbar-thumb { background: #888; border-radius: 4px; }
+        .modal-scroll::-webkit-scrollbar-thumb:hover { background: #555; }
     </style>
 </head>
 <body class="bg-gray-50 text-gray-800">
@@ -31,16 +37,17 @@
                     <p class="text-lg text-gray-300 mb-8 leading-relaxed">
                         O <strong>SmartLead INBEC</strong> utiliza Inteligência Artificial para identificar quem vai se matricular, quando abordar e o que dizer.
                     </p>
-                        <a
-                            href="https://wa.me/558586404938?text=Olá! Gostaria de solicitar uma demonstração do SmartLead INBEC."
-                            target="_blank"
-                            class="bg-blue-500 hover:bg-blue-600 text-white font-bold py-3 px-8 rounded-lg shadow-lg transition duration-300 inline-block"
-                        >
-                            Solicitar Demonstração
-                        </a>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <button onclick="toggleProposal()" class="bg-white text-blue-900 hover:bg-gray-100 font-bold py-3 px-8 rounded-lg shadow-lg transition duration-300 flex items-center justify-center gap-2">
+                            <i class="fas fa-file-alt"></i> Ver Proposta Comercial
+                        </button>
+                        <button class="bg-blue-500 hover:bg-blue-600 text-white font-bold py-3 px-8 rounded-lg shadow-lg transition duration-300 border border-blue-400 hover:border-blue-500">
+                            Solicitar Demo
+                        </button>
+                    </div>
                 </div>
                 <div class="md:w-1/2 flex justify-center">
-                    <div class="bg-white/10 backdrop-blur-md p-6 rounded-2xl border border-white/20 shadow-2xl max-w-md">
+                    <div class="bg-white/10 backdrop-blur-md p-6 rounded-2xl border border-white/20 shadow-2xl max-w-md w-full">
                         <div class="flex items-center justify-between mb-4 border-b border-white/10 pb-4">
                             <h3 class="font-bold">Análise em Tempo Real</h3>
                             <span class="text-green-400 text-sm"><i class="fas fa-circle text-xs mr-1"></i> Ativo</span>
@@ -181,20 +188,16 @@
         </div>
     </section>
 
-    <!-- CTA -->
+    <!-- CTA Footer -->
     <section class="py-20 px-6 bg-blue-900 text-white text-center">
         <div class="max-w-4xl mx-auto">
-            <h2 class="text-3xl md:text-4xl font-bold mb-6">Pronto para revolucionar a captação do INBEC?</h2>
+            <h2 class="text-3xl md:text-4xl font-bold mb-6">Pronto para revolucionar a captação?</h2>
             <p class="text-xl text-blue-200 mb-10">
-                Deixe os dados trabalharem pela sua equipe comercial. Implantação rápida e resultados mensuráveis.
+                Deixe os dados trabalharem pela sua equipe comercial.
             </p>
-            <a
-                href="https://wa.me/558586404938?text=Olá! Gostaria de agendar uma apresentação técnica do SmartLead INBEC."
-                target="_blank"
-                class="bg-white text-blue-900 hover:bg-gray-100 font-bold py-4 px-10 rounded-lg shadow-lg transition duration-300 transform hover:scale-105 inline-block"
-            >
-                Agendar Apresentação Técnica
-            </a>
+            <button onclick="toggleProposal()" class="bg-white text-blue-900 hover:bg-gray-100 font-bold py-4 px-10 rounded-lg shadow-lg transition duration-300 transform hover:scale-105">
+                Ler Proposta Completa
+            </button>
         </div>
     </section>
 
@@ -209,6 +212,239 @@
             </div>
         </div>
     </footer>
+
+    <!-- PROPOSAL MODAL -->
+    <div id="proposalModal" class="fixed inset-0 z-50 hidden overflow-y-auto" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+        <!-- Background backdrop -->
+        <div class="fixed inset-0 bg-gray-900 bg-opacity-80 transition-opacity backdrop-blur-sm" onclick="toggleProposal()"></div>
+
+        <div class="flex items-center justify-center min-h-screen p-4 text-center sm:p-0">
+            <!-- Modal panel -->
+            <div class="relative bg-white rounded-xl text-left overflow-hidden shadow-2xl transform transition-all sm:my-8 sm:max-w-6xl w-full max-h-[95vh] flex flex-col">
+                
+                <!-- Modal Header -->
+                <div class="bg-gradient-to-r from-blue-900 to-blue-800 px-6 py-4 flex justify-between items-center shrink-0">
+                    <h3 class="text-xl leading-6 font-bold text-white" id="modal-title">
+                        <i class="fas fa-file-contract mr-2"></i> PROPOSTA: SmartLead INBEC
+                    </h3>
+                    <button onclick="toggleProposal()" class="text-blue-200 hover:text-white focus:outline-none transition duration-150">
+                        <i class="fas fa-times fa-2x"></i>
+                    </button>
+                </div>
+
+                <!-- Modal Body (Scrollable) -->
+                <div class="px-8 py-8 overflow-y-auto modal-scroll grow text-gray-700 bg-gray-50">
+                    
+                    <!-- 1. Objetivo e Introdução -->
+                    <div class="mb-8 bg-white p-6 rounded-lg shadow-sm border-l-4 border-blue-600">
+                        <h4 class="text-xl font-bold text-blue-900 mb-2">1. Objetivo Principal</h4>
+                        <p class="text-lg leading-relaxed">Maximizar a taxa de conversão de matrículas da faculdade INBEC através da aplicação de algoritmos de Machine Learning (Clusterização), identificando com precisão matemática quais leads possuem maior propensão de compra no momento atual, permitindo uma atuação comercial cirúrgica.</p>
+                    </div>
+
+                    <!-- 2. Objetivos Secundários -->
+                    <div class="mb-8">
+                         <h4 class="text-lg font-bold text-gray-900 mb-4 flex items-center"><span class="bg-blue-100 text-blue-700 w-8 h-8 rounded-full flex items-center justify-center mr-2 text-sm">2</span> Objetivos Secundários</h4>
+                        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                            <div class="p-5 bg-white shadow-sm border rounded-lg hover:shadow-md transition">
+                                <div class="text-blue-600 mb-3"><i class="fas fa-user-clock fa-2x"></i></div>
+                                <h5 class="font-bold text-gray-900 mb-2">Otimização de Tempo</h5>
+                                <p class="text-sm text-gray-600">Direcionar os consultores comerciais para focarem 80% do tempo nos leads "HOT" (alta propensão).</p>
+                            </div>
+                            <div class="p-5 bg-white shadow-sm border rounded-lg hover:shadow-md transition">
+                                <div class="text-green-600 mb-3"><i class="fas fa-hand-holding-usd fa-2x"></i></div>
+                                <h5 class="font-bold text-gray-900 mb-2">Redução do CAC</h5>
+                                <p class="text-sm text-gray-600">Diminuir gastos com leads frios ou desqualificados, focando investimento onde há retorno.</p>
+                            </div>
+                            <div class="p-5 bg-white shadow-sm border rounded-lg hover:shadow-md transition">
+                                <div class="text-purple-600 mb-3"><i class="fas fa-comments fa-2x"></i></div>
+                                <h5 class="font-bold text-gray-900 mb-2">Abordagem Personalizada</h5>
+                                <p class="text-sm text-gray-600">Scripts de vendas específicos baseados no perfil do cluster (Preço vs Carreira).</p>
+                            </div>
+                            <div class="p-5 bg-white shadow-sm border rounded-lg hover:shadow-md transition">
+                                <div class="text-red-600 mb-3"><i class="fas fa-calendar-check fa-2x"></i></div>
+                                <h5 class="font-bold text-gray-900 mb-2">Timing Perfeito</h5>
+                                <p class="text-sm text-gray-600">Contato nos dias de maior liquidez financeira (25-05) e decisão psicológica (Seg/Ter).</p>
+                            </div>
+                        </div>
+                    </div>
+
+                     <!-- 3. Relevância (NOVA SEÇÃO) -->
+                     <div class="mb-8 bg-blue-50 p-6 rounded-lg">
+                        <h4 class="text-lg font-bold text-blue-900 mb-3 flex items-center"><i class="fas fa-lightbulb mr-2"></i> 3. Relevância do Projeto</h4>
+                        <p class="text-gray-700 leading-relaxed">
+                            No cenário educacional competitivo, tratar todos os leads da mesma forma é ineficiente. O <strong>SmartLead INBEC</strong> transforma uma lista passiva de contatos em uma estratégia ativa.
+                            O diferencial deste produto não é apenas agrupar dados, mas a <strong>Engenharia de Atributos Temporais</strong>: o sistema não olha apenas <em>quem</em> é a pessoa, mas <em>quando</em> ela tem maior probabilidade de pagar e <em>qual</em> o nível de urgência dela baseada no calendário acadêmico.
+                        </p>
+                    </div>
+
+                    <!-- 4. Descrição Técnica -->
+                    <div class="mb-10">
+                        <h4 class="text-lg font-bold text-gray-900 mb-6 border-b pb-2">4. Descrição Técnica Detalhada (O "Motor")</h4>
+                        <div class="space-y-6">
+                            
+                            <!-- Layer 1 -->
+                            <div class="flex items-start bg-white p-4 rounded-lg shadow-sm">
+                                <div class="flex-shrink-0 h-10 w-10 bg-gray-200 rounded-full flex items-center justify-center text-gray-600 font-bold mr-4">1</div>
+                                <div>
+                                    <h5 class="text-lg font-bold text-gray-900">Ingestão e Tratamento (ETL)</h5>
+                                    <p class="text-gray-600 mt-1">Limpeza automatizada de dados (tratamento de nulos via mediana/moda) e padronização de variáveis categóricas (Cursos, Cidades, Origem).</p>
+                                </div>
+                            </div>
+
+                            <!-- Layer 2 (Diferencial) -->
+                            <div class="flex items-start bg-blue-50 p-4 rounded-lg shadow-sm border border-blue-100">
+                                <div class="flex-shrink-0 h-10 w-10 bg-blue-600 rounded-full flex items-center justify-center text-white font-bold mr-4">2</div>
+                                <div>
+                                    <h5 class="text-lg font-bold text-blue-900 flex items-center">Motor de Inteligência Temporal <span class="ml-2 text-xs bg-yellow-400 text-yellow-900 px-2 py-0.5 rounded font-bold">DIFERENCIAL</span></h5>
+                                    <ul class="mt-2 space-y-2 text-gray-700">
+                                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> <strong>Score de Pagamento:</strong> Prioriza leads entre dias 25 e 05 (maior liquidez).</li>
+                                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> <strong>Score Psicológico:</strong> Priorização de Segundas e Terças (dias de decisão).</li>
+                                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> <strong>Score de Urgência:</strong> Peso dinâmico baseado na proximidade das aulas.</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <!-- Layer 3 -->
+                            <div class="flex items-start bg-white p-4 rounded-lg shadow-sm">
+                                <div class="flex-shrink-0 h-10 w-10 bg-purple-600 rounded-full flex items-center justify-center text-white font-bold mr-4">3</div>
+                                <div>
+                                    <h5 class="text-lg font-bold text-gray-900">Núcleo de IA (Clusterização)</h5>
+                                    <p class="text-gray-600 mt-1">Algoritmo <strong>K-Means</strong> otimizado via Método do Cotovelo e Silhouette Score. Uso de <strong>PCA</strong> (Principal Component Analysis) para redução de dimensionalidade.</p>
+                                </div>
+                            </div>
+
+                             <!-- Layer 4 -->
+                             <div class="flex items-start bg-white p-4 rounded-lg shadow-sm">
+                                <div class="flex-shrink-0 h-10 w-10 bg-gray-200 rounded-full flex items-center justify-center text-gray-600 font-bold mr-4">4</div>
+                                <div>
+                                    <h5 class="text-lg font-bold text-gray-900">Output (Interface)</h5>
+                                    <p class="text-gray-600 mt-1">Relatórios segmentados, Dashboard HTML interativo e classificação automática em <strong>HOT</strong> (>70%), <strong>WARM</strong> e <strong>COLD LEADS</strong>.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 5. Cronograma Detalhado -->
+                    <div class="mb-10">
+                        <h4 class="text-lg font-bold text-gray-900 mb-6 border-b pb-2">5. Plano de Implantação (30 Dias)</h4>
+                        <div class="grid md:grid-cols-4 gap-4">
+                            <!-- Week 1 -->
+                            <div class="bg-white border border-gray-200 rounded-lg p-4 shadow-sm relative">
+                                <div class="absolute -top-3 left-4 bg-gray-800 text-white text-xs font-bold px-2 py-1 rounded">Semana 1</div>
+                                <h5 class="font-bold text-blue-800 mt-2 mb-2">Diagnóstico</h5>
+                                <ul class="text-xs text-gray-600 space-y-1">
+                                    <li>• Conexão com base (CRM)</li>
+                                    <li>• Ajuste de dicionários</li>
+                                    <li>• Limpeza inicial</li>
+                                </ul>
+                            </div>
+
+                             <!-- Week 2 -->
+                             <div class="bg-white border border-gray-200 rounded-lg p-4 shadow-sm relative">
+                                <div class="absolute -top-3 left-4 bg-gray-800 text-white text-xs font-bold px-2 py-1 rounded">Semana 2</div>
+                                <h5 class="font-bold text-blue-800 mt-2 mb-2">Calibragem</h5>
+                                <ul class="text-xs text-gray-600 space-y-1">
+                                    <li>• Testes K-Means</li>
+                                    <li>• Ajuste pesos Temporais</li>
+                                    <li>• Validação histórica</li>
+                                </ul>
+                            </div>
+
+                             <!-- Week 3 -->
+                             <div class="bg-white border border-gray-200 rounded-lg p-4 shadow-sm relative">
+                                <div class="absolute -top-3 left-4 bg-gray-800 text-white text-xs font-bold px-2 py-1 rounded">Semana 3</div>
+                                <h5 class="font-bold text-blue-800 mt-2 mb-2">Automatização</h5>
+                                <ul class="text-xs text-gray-600 space-y-1">
+                                    <li>• Script automático</li>
+                                    <li>• Dashboards diários</li>
+                                    <li>• Testes de carga</li>
+                                </ul>
+                            </div>
+
+                             <!-- Week 4 -->
+                             <div class="bg-blue-50 border border-blue-200 rounded-lg p-4 shadow-sm relative">
+                                <div class="absolute -top-3 left-4 bg-blue-600 text-white text-xs font-bold px-2 py-1 rounded">Semana 4</div>
+                                <h5 class="font-bold text-blue-800 mt-2 mb-2">Go-Live</h5>
+                                <ul class="text-xs text-gray-600 space-y-1">
+                                    <li>• Workshop equipe</li>
+                                    <li>• Treinamento Clusters</li>
+                                    <li>• Início Oficial</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 6. Custos -->
+                    <div class="mb-4">
+                        <h4 class="text-lg font-bold text-gray-900 mb-4 border-b pb-2">6. Investimento e ROI</h4>
+                        <div class="overflow-hidden rounded-lg border border-gray-200 shadow-sm">
+                            <table class="min-w-full divide-y divide-gray-200">
+                                <thead class="bg-gray-100">
+                                    <tr>
+                                        <th class="px-6 py-3 text-left text-xs font-bold text-gray-600 uppercase tracking-wider">Item</th>
+                                        <th class="px-6 py-3 text-left text-xs font-bold text-gray-600 uppercase tracking-wider">Descrição</th>
+                                        <th class="px-6 py-3 text-left text-xs font-bold text-gray-600 uppercase tracking-wider">Investimento</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="bg-white divide-y divide-gray-200 text-sm">
+                                    <tr>
+                                        <td class="px-6 py-4 font-bold text-gray-900">Setup Inicial</td>
+                                        <td class="px-6 py-4 text-gray-500">Instalação, limpeza da base histórica e calibração do algoritmo (Pagamento Único).</td>
+                                        <td class="px-6 py-4 text-gray-900 font-bold whitespace-nowrap">R$ 5.000 - R$ 8.000</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="px-6 py-4 font-bold text-gray-900">Licença Mensal</td>
+                                        <td class="px-6 py-4 text-gray-500">Manutenção do código, re-treinamento e hospedagem.</td>
+                                        <td class="px-6 py-4 text-gray-900 font-bold whitespace-nowrap">R$ 1.500 - R$ 2.500 / mês</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="px-6 py-4 font-bold text-gray-900">Infraestrutura</td>
+                                        <td class="px-6 py-4 text-gray-500">Servidor Cloud (AWS/Azure) para processamento.</td>
+                                        <td class="px-6 py-4 text-gray-900 font-bold whitespace-nowrap">~R$ 200 / mês</td>
+                                    </tr>
+                                </tbody>
+                                <tfoot class="bg-green-50">
+                                    <tr>
+                                        <td colspan="2" class="px-6 py-4 text-right font-bold text-green-800 text-base">ROI Esperado:</td>
+                                        <td class="px-6 py-4 font-bold text-green-700 text-base">5x a 10x em 6 meses</td>
+                                    </tr>
+                                </tfoot>
+                            </table>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Modal Footer -->
+                <div class="bg-gray-100 px-8 py-4 flex justify-end gap-3 shrink-0 border-t border-gray-200">
+                    <button onclick="toggleProposal()" class="bg-blue-200 px-5 py-2.5 border border-gray-300 text-gray-700 rounded font-semibold hover:bg-gray-50 transition shadow-sm">Fechar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleProposal() {
+            const modal = document.getElementById('proposalModal');
+            if (modal.classList.contains('hidden')) {
+                modal.classList.remove('hidden');
+                document.body.style.overflow = 'hidden'; // Prevent background scrolling
+            } else {
+                modal.classList.add('hidden');
+                document.body.style.overflow = 'auto'; // Restore scrolling
+            }
+        }
+
+        // Close modal on escape key
+        document.addEventListener('keydown', function(event) {
+            if (event.key === "Escape") {
+                const modal = document.getElementById('proposalModal');
+                if (!modal.classList.contains('hidden')) {
+                    toggleProposal();
+                }
+            }
+        });
+    </script>
 
 </body>
 </html>
