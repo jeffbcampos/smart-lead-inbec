@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartLead INBEC - Inteligência de Matrículas</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;700;800&display=swap');
+        body { font-family: 'Montserrat', sans-serif; }
+        .hero-gradient { background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%); }
+        .card-hover { transition: all 0.3s ease; }
+        .card-hover:hover { transform: translateY(-10px); box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04); }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <!-- Hero Section -->
+    <header class="hero-gradient text-white py-20 px-6 relative overflow-hidden">
+        <div class="absolute top-0 right-0 opacity-10">
+            <i class="fas fa-network-wired fa-10x transform translate-x-20 -translate-y-10"></i>
+        </div>
+        <div class="max-w-6xl mx-auto relative z-10">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-10 md:mb-0">
+                    <span class="bg-blue-500 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wide mb-4 inline-block">Inovação INBEC</span>
+                    <h1 class="text-4xl md:text-6xl font-extrabold mb-6 leading-tight">
+                        Transforme Leads em <span class="text-blue-400">Alunos Matriculados</span>
+                    </h1>
+                    <p class="text-lg text-gray-300 mb-8 leading-relaxed">
+                        O <strong>SmartLead INBEC</strong> utiliza Inteligência Artificial para identificar quem vai se matricular, quando abordar e o que dizer.
+                    </p>
+                        <a
+                            href="https://wa.me/558586404938?text=Olá! Gostaria de solicitar uma demonstração do SmartLead INBEC."
+                            target="_blank"
+                            class="bg-blue-500 hover:bg-blue-600 text-white font-bold py-3 px-8 rounded-lg shadow-lg transition duration-300 inline-block"
+                        >
+                            Solicitar Demonstração
+                        </a>
+                </div>
+                <div class="md:w-1/2 flex justify-center">
+                    <div class="bg-white/10 backdrop-blur-md p-6 rounded-2xl border border-white/20 shadow-2xl max-w-md">
+                        <div class="flex items-center justify-between mb-4 border-b border-white/10 pb-4">
+                            <h3 class="font-bold">Análise em Tempo Real</h3>
+                            <span class="text-green-400 text-sm"><i class="fas fa-circle text-xs mr-1"></i> Ativo</span>
+                        </div>
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between">
+                                <span>Leads Processados</span>
+                                <span class="font-mono font-bold">5.420</span>
+                            </div>
+                            <div class="flex items-center justify-between text-green-300">
+                                <span>Hot Leads (Prioridade)</span>
+                                <span class="font-mono font-bold">842 <i class="fas fa-arrow-up text-xs"></i></span>
+                            </div>
+                            <div class="w-full bg-gray-700 h-2 rounded-full mt-2">
+                                <div class="bg-blue-500 h-2 rounded-full" style="width: 75%"></div>
+                            </div>
+                            <p class="text-xs text-gray-400 mt-2">Clusterização via K-Means concluída com sucesso.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- O Problema vs Solução -->
+    <section class="py-20 px-6">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Por que Clusterizar?</h2>
+                <div class="w-20 h-1 bg-blue-600 mx-auto"></div>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-10">
+                <!-- Card 1 -->
+                <div class="bg-white p-8 rounded-xl shadow-md card-hover border-t-4 border-red-500">
+                    <div class="w-14 h-14 bg-red-100 rounded-lg flex items-center justify-center mb-6 text-red-600">
+                        <i class="fas fa-clock fa-2x"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">O Problema</h3>
+                    <p class="text-gray-600">
+                        Equipes comerciais perdem horas ligando para leads "frios" ou em momentos financeiros inoportunos, gerando frustração e baixo ROI.
+                    </p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="bg-white p-8 rounded-xl shadow-md card-hover border-t-4 border-blue-600 transform md:-translate-y-6 relative z-10">
+                    <div class="absolute -top-5 right-8 bg-yellow-400 text-blue-900 text-xs font-bold px-3 py-1 rounded shadow">
+                        NOSSA SOLUÇÃO
+                    </div>
+                    <div class="w-14 h-14 bg-blue-100 rounded-lg flex items-center justify-center mb-6 text-blue-600">
+                        <i class="fas fa-brain fa-2x"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">A Inteligência</h3>
+                    <p class="text-gray-600">
+                        Nosso algoritmo analisa <strong>histórico, comportamento e dados demográficos</strong> para prever a probabilidade de matrícula com precisão.
+                    </p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="bg-white p-8 rounded-xl shadow-md card-hover border-t-4 border-green-500">
+                    <div class="w-14 h-14 bg-green-100 rounded-lg flex items-center justify-center mb-6 text-green-600">
+                        <i class="fas fa-chart-line fa-2x"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">O Resultado</h3>
+                    <p class="text-gray-600">
+                        Aumento da conversão, redução do Custo de Aquisição (CAC) e abordagem no <strong>timing perfeito</strong> (dias de pagamento).
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Como Funciona (Technical Breakdown simplified) -->
+    <section class="bg-gray-100 py-20 px-6">
+        <div class="max-w-6xl mx-auto">
+            <div class="flex flex-col md:flex-row items-center gap-12">
+                <div class="md:w-1/2">
+                    <h2 class="text-3xl font-bold mb-6">O Motor do <span class="text-blue-600">SmartLead</span></h2>
+                    <p class="text-gray-600 mb-8">
+                        Não é mágica, é Ciência de Dados aplicada à educação. Utilizamos bibliotecas avançadas (Scikit-Learn, Pandas) para processar dados brutos e transformá-los em ouro.
+                    </p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex">
+                            <div class="flex-shrink-0 mt-1">
+                                <i class="fas fa-check-circle text-blue-600 text-xl"></i>
+                            </div>
+                            <div class="ml-4">
+                                <h4 class="text-lg font-bold">Score Temporal Inteligente</h4>
+                                <p class="text-gray-600 text-sm">Prioriza leads em datas de pagamento (dia 25-05) e dias de decisão (Seg/Ter).</p>
+                            </div>
+                        </div>
+                        <div class="flex">
+                            <div class="flex-shrink-0 mt-1">
+                                <i class="fas fa-check-circle text-blue-600 text-xl"></i>
+                            </div>
+                            <div class="ml-4">
+                                <h4 class="text-lg font-bold">Clusterização K-Means</h4>
+                                <p class="text-gray-600 text-sm">Agrupa perfis semelhantes (Ex: "Recém-graduados urgentes" vs "Pesquisadores casuais").</p>
+                            </div>
+                        </div>
+                        <div class="flex">
+                            <div class="flex-shrink-0 mt-1">
+                                <i class="fas fa-check-circle text-blue-600 text-xl"></i>
+                            </div>
+                            <div class="ml-4">
+                                <h4 class="text-lg font-bold">Dashboards Automáticos</h4>
+                                <p class="text-gray-600 text-sm">Relatórios visuais gerados automaticamente a cada nova carga de dados.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="md:w-1/2 bg-white p-6 rounded-xl shadow-lg">
+                    <!-- Code Snippet Simulation -->
+                    <div class="bg-gray-900 rounded-lg p-4 font-mono text-xs text-gray-300 overflow-hidden">
+                        <div class="flex gap-2 mb-4">
+                            <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                            <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+                            <div class="w-3 h-3 rounded-full bg-green-500"></div>
+                        </div>
+                        <p><span class="text-pink-400">from</span> sklearn.cluster <span class="text-pink-400">import</span> KMeans</p>
+                        <p><span class="text-pink-400">import</span> pandas <span class="text-pink-400">as</span> pd</p>
+                        <br>
+                        <p class="text-gray-500"># Definindo Score Temporal</p>
+                        <p><span class="text-blue-400">def</span> <span class="text-yellow-300">score_leads</span>(data):</p>
+                        <p class="pl-4">urgencia = data[<span class="text-green-300">'pagamento'</span>] * <span class="text-purple-400">0.40</span></p>
+                        <p class="pl-4">dia_semana = data[<span class="text-green-300">'terca_feira'</span>] * <span class="text-purple-400">0.35</span></p>
+                        <p class="pl-4"><span class="text-pink-400">return</span> urgencia + dia_semana</p>
+                        <br>
+                        <p class="text-gray-500"># Executando Clusterização</p>
+                        <p>model = KMeans(n_clusters=<span class="text-purple-400">3</span>)</p>
+                        <p>clusters = model.fit_predict(leads_inbec)</p>
+                        <p class="text-green-400 mt-2">>> Processamento concluído: 3 Clusters identificados.</p>
+                    </div>
+                    <p class="text-center text-xs text-gray-500 mt-4">Exemplo simplificado do algoritmo proprietário</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="py-20 px-6 bg-blue-900 text-white text-center">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="text-3xl md:text-4xl font-bold mb-6">Pronto para revolucionar a captação do INBEC?</h2>
+            <p class="text-xl text-blue-200 mb-10">
+                Deixe os dados trabalharem pela sua equipe comercial. Implantação rápida e resultados mensuráveis.
+            </p>
+            <a
+                href="https://wa.me/558586404938?text=Olá! Gostaria de agendar uma apresentação técnica do SmartLead INBEC."
+                target="_blank"
+                class="bg-white text-blue-900 hover:bg-gray-100 font-bold py-4 px-10 rounded-lg shadow-lg transition duration-300 transform hover:scale-105 inline-block"
+            >
+                Agendar Apresentação Técnica
+            </a>
+        </div>
+    </section>
+
+    <footer class="bg-gray-900 text-gray-500 py-10 px-6 border-t border-gray-800">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center">
+            <div class="mb-4 md:mb-0">
+                <span class="text-white font-bold text-lg">SmartLead INBEC</span>
+                <p class="text-sm mt-1">Soluções de Data Science para Educação</p>
+            </div>
+            <div class="text-sm">
+                &copy; 2025 INBEC Analytics Project. Todos os direitos reservados.
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
